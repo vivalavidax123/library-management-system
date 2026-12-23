@@ -20,7 +20,7 @@
     "db:generate": "pnpm --filter @lms/api db:generate",
     "db:push": "pnpm --filter @lms/api db:push",
     "db:seed": "pnpm --filter @lms/api db:seed",
-    "db:reset": "pnpm --filter @lms/api db:push -- --force-reset && pnpm --filter @lms/api db:seed"
+    "db:reset": "node -e \"const fs=require('node:fs');for(const s of ['','-journal','-shm','-wal'])fs.rmSync('apps/api/prisma/dev.db'+s,{force:true});\" && pnpm --filter @lms/api db:push && pnpm --filter @lms/api db:seed"
   },
   "devDependencies": {
     "@eslint/js": "^9.39.5",

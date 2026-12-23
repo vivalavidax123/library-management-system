@@ -1,0 +1,40 @@
+# Version control
+.git
+.gitignore
+
+# Dependencies & caches
+node_modules
+**/node_modules
+.pnpm-store
+
+# Build outputs
+**/dist
+**/build
+*.tsbuildinfo
+
+# Environment & local SQLite databases
+.env
+.env.*
+!.env.docker.example
+apps/api/.env
+apps/web/.env
+apps/api/prisma/*.db
+apps/api/prisma/*.db-journal
+apps/api/prisma/*.db-shm
+apps/api/prisma/*.db-wal
+
+# Tests, QA artifacts & docs
+coverage
+playwright-report
+test-results
+e2e
+docs
+apps/api/tests
+
+# Editor & OS metadata
+.DS_Store
+.vscode
+.idea
+*.log
+npm-debug.log*
+pnpm-debug.log*

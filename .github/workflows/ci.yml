@@ -1,0 +1,57 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    name: Typecheck, Lint, Test & Build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 12.21.0
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build shared contracts (@lms/shared)
+        run: pnpm --filter @lms/shared build
+
+      - name: Generate Prisma Client (SQLite dev schema)
+        run: pnpm --filter @lms/api db:generate
+
+      - name: Validate PostgreSQL 16 Prisma schema
+        env:
+          DATABASE_URL: postgresql://lms:lms@localhost:5432/athenaeum_lms?schema=public
+        run: pnpm --filter @lms/api exec prisma validate --schema=prisma/schema.postgresql.prisma
+
+      - name: Typecheck monorepo
+        run: pnpm typecheck
+
+      - name: Lint monorepo
+        run: pnpm lint
+
+      - name: Run automated test suite
+        run: pnpm test
+
+      - name: Build production bundles
+        run: pnpm build
