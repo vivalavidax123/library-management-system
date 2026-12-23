@@ -40,7 +40,7 @@ export const ReturnRequestSchema = z
 export type ReturnRequest = z.infer<typeof ReturnRequestSchema>;
 
 export const ReportLostRequestSchema = z.object({
-  replacementFineCents: z.coerce.number().int().min(0).max(500000).optional(),
+  replacementFineCents: z.number().int().min(0).max(500000).optional(),
   notes: z.string().trim().max(500).optional(),
 });
 export type ReportLostRequest = z.infer<typeof ReportLostRequestSchema>;

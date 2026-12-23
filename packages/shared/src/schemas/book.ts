@@ -37,6 +37,15 @@ export const BookCopySummarySchema = z.object({
 });
 export type BookCopySummary = z.infer<typeof BookCopySummarySchema>;
 
+const hexColorRegex = /^#[0-9A-Fa-f]{6}$/;
+
+export const SafeHttpUrlSchema = z
+  .string()
+  .url()
+  .refine((url) => /^https?:\/\//i.test(url), {
+    message: 'URL must use http or https protocol',
+  });
+
 export const BookListItemSchema = z.object({
   id: IdSchema,
   isbn: z.string(),
@@ -49,7 +58,7 @@ export const BookListItemSchema = z.object({
   categoryId: IdSchema,
   categoryName: z.string(),
   categoryCode: z.string(),
-  coverUrl: z.string().url().nullable(),
+  coverUrl: SafeHttpUrlSchema.nullable(),
   coverColor: z.string(),
   summary: z.string(),
   locationShelf: z.string(),
@@ -79,8 +88,6 @@ export type BookDetail = z.infer<typeof BookDetailSchema>;
 export const BookListResponseSchema = createPaginatedResponseSchema(BookListItemSchema);
 export type BookListResponse = z.infer<typeof BookListResponseSchema>;
 
-const hexColorRegex = /^#[0-9A-Fa-f]{6}$/;
-
 export const CreateBookRequestSchema = z.object({
   isbn: z
     .string()
@@ -89,15 +96,15 @@ export const CreateBookRequestSchema = z.object({
   title: z.string().trim().min(1).max(300),
   author: z.string().trim().min(1).max(200),
   publisher: z.string().trim().min(1).max(200),
-  publishYear: z.coerce.number().int().min(1400).max(2100),
+  publishYear: z.number().int().min(1400).max(2100),
   language: z.string().trim().min(1).max(50).default('English'),
   callNumber: z.string().trim().min(1).max(50),
   categoryId: IdSchema,
-  coverUrl: z.string().url().nullable().optional(),
+  coverUrl: SafeHttpUrlSchema.nullable().optional(),
   coverColor: z.string().regex(hexColorRegex, 'Must be a valid hex color').default('#1B4332'),
   summary: z.string().trim().min(1).max(4000),
   locationShelf: z.string().trim().min(1).max(100),
-  initialCopyCount: z.coerce.number().int().min(0).max(50).default(0),
+  initialCopyCount: z.number().int().min(0).max(50).default(0),
 });
 export type CreateBookRequest = z.infer<typeof CreateBookRequestSchema>;
 

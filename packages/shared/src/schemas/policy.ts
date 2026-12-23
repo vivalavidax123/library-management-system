@@ -17,13 +17,13 @@ export type LibraryPolicy = z.infer<typeof LibraryPolicySchema>;
 
 export const UpdateLibraryPolicyRequestSchema = z
   .object({
-    maxConcurrentLoans: z.coerce.number().int().min(1).max(50).optional(),
-    loanPeriodDays: z.coerce.number().int().min(1).max(180).optional(),
-    maxRenewals: z.coerce.number().int().min(0).max(10).optional(),
-    renewalPeriodDays: z.coerce.number().int().min(1).max(60).optional(),
-    dailyOverdueFineCents: z.coerce.number().int().min(0).max(10000).optional(),
-    maxUnpaidFineCents: z.coerce.number().int().min(0).max(100000).optional(),
-    reservationHoldDays: z.coerce.number().int().min(1).max(30).optional(),
+    maxConcurrentLoans: z.number().int().min(1).max(50).optional(),
+    loanPeriodDays: z.number().int().min(1).max(180).optional(),
+    maxRenewals: z.number().int().min(0).max(10).optional(),
+    renewalPeriodDays: z.number().int().min(1).max(60).optional(),
+    dailyOverdueFineCents: z.number().int().min(0).max(10000).optional(),
+    maxUnpaidFineCents: z.number().int().min(0).max(100000).optional(),
+    reservationHoldDays: z.number().int().min(1).max(30).optional(),
     blockLoanOnOverdue: z.boolean().optional(),
   })
   .refine((data) => Object.keys(data).length > 0, {

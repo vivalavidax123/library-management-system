@@ -15,7 +15,7 @@ export const CreateCopiesRequestSchema = z
       .trim()
       .regex(/^[A-Z0-9-]{3,40}$/, 'Barcode must be 3-40 uppercase letters, digits, or hyphens')
       .optional(),
-    count: z.coerce.number().int().min(1).max(20).default(1),
+    count: z.number().int().min(1).max(20).default(1),
     condition: CopyConditionSchema.default('NEW'),
   })
   .refine((data) => !(data.barcode && data.count > 1), {
