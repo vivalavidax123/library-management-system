@@ -8,6 +8,7 @@
     "build": "tsc --noEmit -p tsconfig.json && vite build",
     "preview": "vite preview --port 4173",
     "typecheck": "tsc --noEmit -p tsconfig.json",
+    "lint": "eslint src vite.config.ts",
     "test": "node -e \"console.log('@lms/web placeholder test OK')\""
   },
   "dependencies": {

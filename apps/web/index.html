@@ -3,6 +3,30 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231B4332'/%3E%3Cpath d='M8 9.5C8 8.67 8.67 8 9.5 8H15c1.1 0 2 .9 2 2v14c0-.83-.67-1.5-1.5-1.5H9.5c-.83 0-1.5.67-1.5 1.5V9.5Zm16 0c0-.83-.67-1.5-1.5-1.5H17c-1.1 0-2 .9-2 2v14c0-.83.67-1.5 1.5-1.5h6c.83 0 1.5.67 1.5 1.5V9.5Z' fill='none' stroke='%23E0A44B' stroke-width='1.8' stroke-linejoin='round'/%3E%3C/svg%3E"
+    />
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem('color-scheme');
+          var scheme = stored === 'light' || stored === 'dark' ? stored : 'light dark';
+          var meta = document.querySelector('meta[name="color-scheme"]');
+          if (meta) meta.setAttribute('content', scheme);
+          var isDark =
+            scheme === 'dark' ||
+            (scheme === 'light dark' &&
+              window.matchMedia &&
+              window.matchMedia('(prefers-color-scheme: dark)').matches);
+          document.documentElement.dataset.theme = isDark ? 'dark' : 'light';
+        } catch (_e) {
+          document.documentElement.dataset.theme = 'light';
+        }
+      })();
+    </script>
     <title>Athenaeum — Library Management System</title>
   </head>
   <body>
