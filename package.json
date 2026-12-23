@@ -1,0 +1,33 @@
+{
+  "name": "library-management-system",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Modern Library Management System (LMS) monorepo built with Fastify, Prisma, React, and TypeScript",
+  "engines": {
+    "node": ">=20.0.0",
+    "pnpm": ">=9.0.0"
+  },
+  "scripts": {
+    "dev": "pnpm --parallel --filter @lms/api --filter @lms/web dev",
+    "dev:api": "pnpm --filter @lms/api dev",
+    "dev:web": "pnpm --filter @lms/web dev",
+    "build": "pnpm --filter @lms/shared build && pnpm --filter @lms/api build && pnpm --filter @lms/web build",
+    "typecheck": "pnpm --filter @lms/shared build && pnpm -r typecheck",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "pnpm --filter @lms/shared build && pnpm -r test",
+    "db:generate": "pnpm --filter @lms/api db:generate",
+    "db:push": "pnpm --filter @lms/api db:push",
+    "db:seed": "pnpm --filter @lms/api db:seed",
+    "db:reset": "pnpm --filter @lms/api db:push -- --force-reset && pnpm --filter @lms/api db:seed"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.5",
+    "eslint": "^9.39.5",
+    "globals": "^16.0.0",
+    "prettier": "^3.10.3",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.77.0"
+  }
+}

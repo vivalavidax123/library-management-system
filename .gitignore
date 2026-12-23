@@ -1,0 +1,36 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Build outputs
+dist/
+build/
+*.tsbuildinfo
+
+# Environment files
+.env
+.env.local
+.env.*.local
+apps/api/.env
+apps/web/.env
+
+# SQLite databases
+*.db
+*.db-journal
+*.db-shm
+*.db-wal
+apps/api/prisma/dev.db*
+apps/api/prisma/test*.db*
+
+# Test & Coverage
+coverage/
+playwright-report/
+test-results/
+
+# Editor / OS
+.DS_Store
+.vscode/
+.idea/
+*.log
+npm-debug.log*
+pnpm-debug.log*

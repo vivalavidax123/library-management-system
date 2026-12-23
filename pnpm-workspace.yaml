@@ -1,0 +1,13 @@
+packages:
+  - 'packages/*'
+  - 'apps/*'
+
+minimumReleaseAgeExclude:
+  - '@fastify/jwt@10.2.10'
+  - lucide-react@1.95.0
+
+allowBuilds:
+  '@prisma/client': true
+  '@prisma/engines': true
+  esbuild: true
+  prisma: true
